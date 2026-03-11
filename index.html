@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界盃投注入口</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a1f44 url('https://images.unsplash.com/photo-1542744173-8e7f37783b3b?auto=format&fit=crop&q=80') center/cover no-repeat fixed;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .container {
+      background: rgba(255,255,255,0.92);
+      padding: 40px 30px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      color: #333;
+    }
+    h2 { margin: 0 0 25px; font-size: 28px; }
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #0056b3; }
+    #error { color: red; margin-top: 15px; min-height: 24px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>輸入接收碼</h2>
+    <input type="text" id="code" placeholder="請輸入接收碼" autofocus>
+    <button onclick="check()">進入</button>
+    <p id="error"></p>
+  </div>
+
+  <script>
+    function check() {
+      var input = document.getElementById('code').value.trim();
+      if (input === '457878') {
+        window.location.href = 'https://ky98.tw';
+      } else {
+        document.getElementById('error').innerText = '接收碼錯誤，請重試';
+      }
+    }
+    // 按 Enter 也觸發
+    document.getElementById('code').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') check();
+    });
+  </script>
+</body>
+</html>
